@@ -15,7 +15,7 @@ app.get('/', (req, res) => {
     res.send("welcome to home")
 })
 
-app.use("/api/v1/user", userRouter)
+app.use("/user", userRouter)
 
 
 
