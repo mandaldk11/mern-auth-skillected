@@ -1,4 +1,6 @@
 import 'dotenv/config'
+import cors from 'cors'
+import cookieParser from 'cookie-parser'
 import express from 'express'
 import userRouter from './routes/userRoutes.js';
 import dbConnect from './services/dbConnection.js';
@@ -10,6 +12,8 @@ const PORT = process.env.PORT || 8001
 dbConnect()
     // middleware-
 app.use(express.json())
+app.use(cookieParser())
+app.use(cors({ credentials: true }))
     // path/routes-
 app.get('/', (req, res) => {
     res.send("welcome to home")
